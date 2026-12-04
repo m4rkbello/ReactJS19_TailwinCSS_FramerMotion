@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, ChevronRight } from 'lucide-react';
-import { NAV_LINKS } from '../../src/constant/navLinks';
+import { NAV_LINKS } from '../constant/navLinks';
 import { InvertedMBLogo, GithubIcon } from './Icons';
 
 export default function Sidebar({ isOpen, onClose, activeSection, setActiveSection }) {
@@ -13,7 +13,6 @@ export default function Sidebar({ isOpen, onClose, activeSection, setActiveSecti
     <>
       {/* Desktop Fixed Left Sidebar Rail */}
       <aside className="hidden lg:flex fixed left-0 top-20 bottom-0 w-16 z-30 flex-col items-center justify-between py-8 border-r border-white/5 bg-[#000000]/80 backdrop-blur-sm">
-        {/* Vertical Section Dots */}
         <nav aria-label="Section quick navigation" className="flex flex-col items-center gap-5">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -40,7 +39,6 @@ export default function Sidebar({ isOpen, onClose, activeSection, setActiveSecti
           })}
         </nav>
 
-        {/* Bottom Social Links */}
         <div className="flex flex-col items-center gap-4">
           <a
             href="https://github.com/m4rkbello"
@@ -79,7 +77,7 @@ export default function Sidebar({ isOpen, onClose, activeSection, setActiveSecti
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="fixed top-0 left-0 bottom-0 w-72 z-50 bg-[#050505] border-r border-neutral-800 p-6 flex flex-col justify-between lg:hidden"
+              className="fixed top-0 left-0 bottom-0 w-[80vw] max-w-xs z-50 bg-[#050505] border-r border-neutral-800 p-6 flex flex-col justify-between lg:hidden"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-neutral-800">
@@ -105,7 +103,7 @@ export default function Sidebar({ isOpen, onClose, activeSection, setActiveSecti
                       href={`#${link.id}`}
                       initial={{ x: -16, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: idx * 0.04 }}
+                      transition={{ delay: idx * 0.05 }}
                       onClick={() => handleSelect(link.id)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                         activeSection === link.id
