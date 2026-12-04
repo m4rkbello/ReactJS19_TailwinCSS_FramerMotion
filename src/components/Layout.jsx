@@ -3,6 +3,7 @@ import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
+import CursorGlow from './CursorGlow';
 import { NAV_LINKS } from '../constant/navLinks';
 
 export default function Layout({ children }) {
@@ -61,6 +62,8 @@ export default function Layout({ children }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-black text-white flex flex-col relative overflow-x-clip bg-subtle-grid">
+        <CursorGlow />
+
         <div
           aria-hidden="true"
           className="pointer-events-none fixed -top-32 left-1/2 -translate-x-1/2 w-[36rem] max-w-[90vw] h-72 rounded-full bg-[#00FF00]/[0.07] blur-[120px]"
