@@ -11,14 +11,12 @@ export function InvertedMBLogo({ className = 'w-9 h-9' }) {
       aria-label="Mark Bello Monogram"
       className={className}
     >
-      {/* Inverted outer V / triangle frame */}
       <path
         d="M8 10H56L32 56L8 10Z"
         stroke="#00FF00"
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
-      {/* Stylized M / B inner strokes */}
       <path
         d="M17 16L25 32L32 18L39 32L47 16"
         stroke="#00FF00"
