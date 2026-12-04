@@ -1,37 +1,16 @@
 import { motion } from 'framer-motion';
+import logo from '../../src/assets/markbello_logo.png';
 
 export function InvertedMBLogo({ className = 'w-9 h-9' }) {
   return (
-    <motion.svg
+    <motion.img
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.96 }}
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Mark Bello Monogram"
-      className={className}
-    >
-      <path
-        d="M8 10H56L32 56L8 10Z"
-        stroke="#00FF00"
-        strokeWidth="3.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M17 16L25 32L32 18L39 32L47 16"
-        stroke="#00FF00"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32 18V46M32 31H40C42.5 31 43.5 34.5 40.5 36.5L32 41"
-        stroke="#00FF00"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </motion.svg>
+      src={logo}
+      alt="Mark Bello logo"
+      draggable={false}
+      className={`${className} object-contain select-none`}
+    />
   );
 }
 
