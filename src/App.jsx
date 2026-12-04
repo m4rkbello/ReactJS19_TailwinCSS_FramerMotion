@@ -6,6 +6,8 @@ import {
   Database,
   Briefcase,
   Mail,
+  Layers,
+  Terminal,
 } from 'lucide-react';
 import Layout from './components/Layout';
 import { GithubIcon } from './components/Icons';
@@ -16,6 +18,12 @@ const TRAITS = [
   'Work-Oriented',
   'Analytical Thinker',
   'Fast to Adapt',
+];
+
+const HIGHLIGHTS = [
+  { label: 'Role', value: 'Senior Full-Stack' },
+  { label: 'Focus', value: 'Web & Mobile Apps' },
+  { label: 'Core Stack', value: 'React 19 · Laravel · Expo' },
 ];
 
 const SKILLS = [
@@ -114,11 +122,18 @@ const EXPERIENCE = [
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08 },
   },
 };
 
@@ -126,36 +141,36 @@ export default function App() {
   return (
     <Layout>
       {/* About / Hero */}
-      <section id="about" className="py-24 md:py-32">
+      <section
+        id="about"
+        className="scroll-mt-24 py-16 sm:py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      >
         <motion.div
           initial="hidden"
           animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08 } },
-          }}
-          className="max-w-3xl space-y-7"
+          variants={staggerContainer}
+          className="lg:col-span-7 space-y-6 sm:space-y-7"
         >
           <motion.div
             variants={fadeUp}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-950 border border-neutral-800 text-xs text-neutral-300"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-950/90 border border-neutral-800 text-xs text-neutral-300"
           >
             <span className="w-2 h-2 rounded-full bg-[#00FF00] animate-pulse shadow-[0_0_8px_#00FF00]" />
             Available for scalable web &amp; mobile projects
           </motion.div>
 
           <motion.div variants={fadeUp} className="space-y-3">
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.08]">
               Mark <span className="text-[#00FF00]">Bello</span>
             </h1>
-            <p className="text-xl sm:text-2xl text-neutral-300 font-medium">
+            <p className="text-lg sm:text-2xl text-neutral-300 font-medium">
               Senior Full-Stack Web &amp; Mobile Developer
             </p>
           </motion.div>
 
           <motion.p
             variants={fadeUp}
-            className="text-base text-neutral-400 leading-relaxed max-w-2xl"
+            className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl"
           >
             Building scalable web applications, RESTful APIs, database
             integrations, and cross-platform mobile experiences.{' '}
@@ -169,14 +184,14 @@ export default function App() {
             {TRAITS.map((trait) => (
               <span
                 key={trait}
-                className="px-3 py-1 rounded-full text-xs bg-neutral-950 border border-neutral-800 text-neutral-300"
+                className="px-3 py-1 rounded-full text-xs bg-neutral-950 border border-neutral-800 text-neutral-300 hover:border-[#00FF00]/50 transition-colors"
               >
                 {trait}
               </span>
             ))}
           </motion.div>
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-4 pt-2">
+          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 sm:gap-4 pt-2">
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -198,24 +213,68 @@ export default function App() {
             </motion.a>
           </motion.div>
         </motion.div>
+
+        {/* Right Responsive Profile Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
+        >
+          <div className="relative rounded-3xl border border-neutral-800 bg-[#080808]/95 p-6 sm:p-7 shadow-[0_0_40px_rgba(0,255,0,0.06)]">
+            <div className="flex items-center justify-between pb-4 mb-5 border-b border-neutral-800/80">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#00FF00]">
+                <Terminal className="w-4 h-4" />
+                <span>m4rkbello.profile</span>
+              </div>
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#00FF00]/10 text-[#00FF00] border border-[#00FF00]/30">
+                ACTIVE
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              {HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between gap-4 p-3 rounded-xl bg-neutral-950 border border-neutral-900"
+                >
+                  <span className="text-xs text-neutral-400">{item.label}</span>
+                  <span className="text-xs sm:text-sm font-medium text-white text-right">
+                    {item.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
+              <span className="inline-flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-[#00FF00]" />
+                Production-ready architecture
+              </span>
+              <span className="font-mono text-[#00FF00]">v19</span>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* Skills */}
-      <section id="skills" className="py-20 border-t border-neutral-900">
+      <section id="skills" className="scroll-mt-24 py-16 sm:py-20 border-t border-neutral-900">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="mb-12"
+          className="mb-10 sm:mb-12"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-[#00FF00] mb-2">
             Skills
           </p>
-          <h2 className="text-3xl font-bold tracking-tight">Technical Stack</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Technical Stack
+          </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {SKILLS.map((group, idx) => {
             const Icon = group.icon;
             return (
@@ -225,18 +284,20 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="rounded-2xl border border-neutral-800 bg-[#080808] p-6 hover:border-[#00FF00]/60 transition-colors"
+                whileHover={{ y: -5 }}
+                className="rounded-2xl border border-neutral-800 bg-[#080808]/90 p-6 hover:border-[#00FF00]/60 hover:shadow-[0_0_24px_rgba(0,255,0,0.08)] transition-all"
               >
                 <div className="flex items-center justify-between mb-5">
                   <h3 className="font-semibold text-white">{group.category}</h3>
-                  <Icon className="w-5 h-5 text-[#00FF00]" />
+                  <div className="p-2 rounded-lg bg-[#00FF00]/10 border border-[#00FF00]/20">
+                    <Icon className="w-4 h-4 text-[#00FF00]" />
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1 rounded-full text-xs bg-neutral-950 border border-neutral-800 text-neutral-300"
+                      className="px-3 py-1 rounded-full text-xs bg-neutral-950 border border-neutral-800 text-neutral-300 hover:border-[#00FF00]/40 hover:text-white transition-colors"
                     >
                       {item}
                     </span>
@@ -249,21 +310,23 @@ export default function App() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="py-20 border-t border-neutral-900">
+      <section id="projects" className="scroll-mt-24 py-16 sm:py-20 border-t border-neutral-900">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="mb-12"
+          className="mb-10 sm:mb-12"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-[#00FF00] mb-2">
             Projects
           </p>
-          <h2 className="text-3xl font-bold tracking-tight">Featured Work</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Featured Work
+          </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {PROJECTS.map((project, idx) => (
             <motion.a
               key={project.title}
@@ -274,8 +337,8 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-neutral-800 bg-[#080808] p-6 hover:border-[#00FF00]/60 transition-all flex flex-col justify-between"
+              whileHover={{ y: -5 }}
+              className="group rounded-2xl border border-neutral-800 bg-[#080808]/90 p-6 hover:border-[#00FF00]/60 hover:shadow-[0_0_28px_rgba(0,255,0,0.09)] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between text-xs text-neutral-400 mb-3">
@@ -284,7 +347,7 @@ export default function App() {
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-[#00FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#00FF00] transition-colors">
+                <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-[#00FF00] transition-colors">
                   {project.title}
                 </h3>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-6">
@@ -308,34 +371,41 @@ export default function App() {
       </section>
 
       {/* Experience */}
-      <section id="experience" className="py-20 border-t border-neutral-900">
+      <section id="experience" className="scroll-mt-24 py-16 sm:py-20 border-t border-neutral-900">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="mb-12"
+          className="mb-10 sm:mb-12"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-[#00FF00] mb-2">
             Experience
           </p>
-          <h2 className="text-3xl font-bold tracking-tight">Career Timeline</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Career Timeline
+          </h2>
         </motion.div>
 
-        <div className="space-y-6">
+        <div className="relative pl-6 sm:pl-8 border-l border-neutral-800 space-y-6">
           {EXPERIENCE.map((item, idx) => (
             <motion.div
               key={item.role}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="rounded-2xl border border-neutral-800 bg-[#080808] p-6 hover:border-[#00FF00]/50 transition-colors"
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="relative rounded-2xl border border-neutral-800 bg-[#080808]/90 p-5 sm:p-6 hover:border-[#00FF00]/50 transition-colors"
             >
+              {/* Timeline Dot */}
+              <span className="absolute -left-[31px] sm:-left-[39px] top-7 w-3 h-3 rounded-full bg-[#000000] border-2 border-[#00FF00] shadow-[0_0_8px_#00FF00]" />
+
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2.5">
                   <Briefcase className="w-4 h-4 text-[#00FF00] shrink-0" />
-                  <h3 className="font-semibold text-white">{item.role}</h3>
+                  <h3 className="font-semibold text-white text-sm sm:text-base">
+                    {item.role}
+                  </h3>
                 </div>
                 <span className="text-xs px-3 py-1 rounded-full bg-neutral-950 border border-neutral-800 text-[#00FF00] w-fit">
                   {item.period}
@@ -353,18 +423,23 @@ export default function App() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-20 border-t border-neutral-900">
+      <section id="contact" className="scroll-mt-24 py-16 sm:py-20 border-t border-neutral-900">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="rounded-3xl border border-neutral-800 bg-[#080808] p-8 md:p-12 text-center"
+          className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-[#080808] p-7 sm:p-10 md:p-14 text-center"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full bg-[#00FF00]/10 blur-[80px]"
+          />
+
           <p className="text-xs font-semibold uppercase tracking-widest text-[#00FF00] mb-3">
             Contact
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
             Let&apos;s build something scalable
           </h2>
           <p className="text-neutral-400 max-w-xl mx-auto mb-8 text-sm sm:text-base">
@@ -372,12 +447,12 @@ export default function App() {
             mobile development collaborations.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               href="mailto:contact@m4rkbello.dev"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00FF00] text-black font-semibold text-sm hover:shadow-[0_0_24px_rgba(0,255,0,0.45)] transition-shadow"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#00FF00] text-black font-semibold text-sm hover:shadow-[0_0_24px_rgba(0,255,0,0.45)] transition-shadow"
             >
               <Mail className="w-4 h-4" />
               Send an Email
@@ -388,7 +463,7 @@ export default function App() {
               href="https://github.com/m4rkbello"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111111] border border-neutral-800 text-sm font-medium text-white hover:border-[#00FF00] hover:text-[#00FF00] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#111111] border border-neutral-800 text-sm font-medium text-white hover:border-[#00FF00] hover:text-[#00FF00] transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
               github.com/m4rkbello
