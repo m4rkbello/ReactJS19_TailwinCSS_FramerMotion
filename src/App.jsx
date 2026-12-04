@@ -75,13 +75,31 @@ function Chip({ children }) {
 
 function Card({ icon, title, blurb, chips, focus, note }) {
   const Icon = ICONS[icon];
+
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+
   return (
     <motion.div
       variants={fadeUp}
       whileHover={{ y: -4 }}
-      className="rounded-2xl border border-neutral-800 bg-[#080808]/90 p-6 hover:border-[#00FF00]/60 hover:shadow-[0_0_24px_rgba(0,255,0,0.08)] transition-[border-color,box-shadow] flex flex-col gap-4"
+      onMouseMove={onMove}
+      className="group relative overflow-hidden rounded-2xl border border-neutral-800 bg-[#080808]/90 p-6 hover:border-[#00FF00]/60 hover:shadow-[0_0_24px_rgba(0,255,0,0.08)] transition-[border-color,box-shadow] flex flex-col gap-4"
     >
-      <div className="flex items-start justify-between gap-4">
+      {/* mouse-following green light inside the card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(0,255,0,0.12), transparent 60%)',
+        }}
+      />
+
+      <div className="relative flex items-start justify-between gap-4">
         <h3 className="font-semibold text-white">{title}</h3>
         {Icon && (
           <div className="p-2 rounded-lg bg-[#00FF00]/10 border border-[#00FF00]/20 shrink-0">
@@ -89,14 +107,26 @@ function Card({ icon, title, blurb, chips, focus, note }) {
           </div>
         )}
       </div>
-      {blurb && <p className="text-sm text-neutral-400 leading-relaxed">{blurb}</p>}
+
+      {blurb && <p className="relative text-sm text-neutral-400 leading-relaxed">{blurb}</p>}
+
       {chips && (
-        <div className="flex flex-wrap gap-2">
+        <div className="relative flex flex-wrap gap-2">
           {chips.map((c) => <Chip key={c}>{c}</Chip>)}
         </div>
       )}
-      {focus && <FocusList items={focus} />}
-      {note && <p className="text-xs text-neutral-500 italic border-l-2 border-[#00FF00]/40 pl-3">{note}</p>}
+
+      {focus && (
+        <div className="relative">
+          <FocusList items={focus} />
+        </div>
+      )}
+
+      {note && (
+        <p className="relative text-xs text-neutral-500 italic border-l-2 border-[#00FF00]/40 pl-3">
+          {note}
+        </p>
+      )}
     </motion.div>
   );
 }
