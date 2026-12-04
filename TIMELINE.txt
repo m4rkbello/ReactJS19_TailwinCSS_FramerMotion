@@ -1,0 +1,6 @@
+INSTALLATION
+
+npm create vite@latest mark-bello-portfolio -- --template react
+cd mark-bello-portfolio
+npm install react@19 react-dom@19 framer-motion lucide-react
+npm install -D tailwindcss @tailwindcss/vite
