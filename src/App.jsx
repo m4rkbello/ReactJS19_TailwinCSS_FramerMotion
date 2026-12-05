@@ -399,7 +399,6 @@ export default function App() {
         </div>
       </Section>
 
-      {/* Contact / direction / vision */}
       <Section
         id="contact"
         eyebrow="Current Direction"
