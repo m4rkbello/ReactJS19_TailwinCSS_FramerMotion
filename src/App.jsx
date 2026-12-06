@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight, Bot, Brain, Briefcase, CircuitBoard, Code2, Database,
-  LayoutTemplate, Mail, Music, Plug, Server, ShieldCheck, Terminal, Workflow,
+  LayoutTemplate, Mail, Music, Plug, Server, ShieldCheck, Workflow,
 } from 'lucide-react';
 import Layout from './components/Layout';
-import SystemIdentity from './components/SystemIdentity';
+import HeroPhoto from './components/HeroPhoto';
+import GitHubAnalytics from './components/GitHubAnalytics';
 import { GithubIcon } from './components/Icons';
 import {
-  GITHUB, EMAIL, TYPING_LINES, FOCUS_BADGES, PROFILE, AI_CARDS, HARDWARE_CARDS,
+  GITHUB, EMAIL, TYPING_LINES, FOCUS_BADGES, AI_CARDS, HARDWARE_CARDS,
   HARDWARE_FOCUS, STACK_CARDS, PROJECTS, EXPERIENCE, GH_IMAGES, DIRECTION,
 } from './data/content';
 import { PROJECT_IMAGES } from './data/projectImages';
@@ -250,38 +251,9 @@ export default function App() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-          className="lg:col-span-5"
-        >
-          <div className="rounded-3xl border border-neutral-800 bg-[#080808]/95 p-5 sm:p-6 shadow-[0_0_40px_rgba(0,255,0,0.06)]">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-neutral-800/80">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#00FF00]">
-                <Terminal className="w-4 h-4" />
-                <span>system.profile</span>
-              </div>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#00FF00]/10 text-[#00FF00] border border-[#00FF00]/30">
-                ACTIVE
-              </span>
-            </div>
-            <dl className="space-y-2">
-              {PROFILE.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-center justify-between gap-4 px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-900"
-                >
-                  <dt className="text-xs text-neutral-500">{row.label}</dt>
-                  <dd className="text-xs sm:text-[13px] font-medium text-white text-right">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </motion.div>
+        {/* Photo (replaces the old system.profile card) */}
+        <HeroPhoto />
       </section>
-
-      <SystemIdentity />
 
       {/* AI */}
       <Section
@@ -385,12 +357,11 @@ export default function App() {
           <p className="text-sm text-neutral-500 mt-1">Live stats from github.com/m4rkbello</p>
         </motion.div>
 
-        <Grid className="grid-cols-1 md:grid-cols-2 items-start">
-          <GhImage src={GH_IMAGES.stats} alt="GitHub stats for m4rkbello" />
+        <GitHubAnalytics />
+
+        <Grid className="grid-cols-1 md:grid-cols-2 items-start mt-5 sm:mt-6">
           <GhImage src={GH_IMAGES.streak} alt="GitHub contribution streak" />
-          <GhImage src={GH_IMAGES.activity} alt="GitHub activity graph" className="md:col-span-2" />
-          <GhImage src={GH_IMAGES.chart} alt="GitHub contribution chart" className="md:col-span-2 bg-neutral-950 p-3" />
-          <GhImage src={GH_IMAGES.langs} alt="Top languages" className="md:max-w-md" />
+          <GhImage src={GH_IMAGES.chart} alt="GitHub contribution chart" className="bg-neutral-950 p-3" />
         </Grid>
       </Section>
 
