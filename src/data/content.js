@@ -399,7 +399,7 @@ export const EXPERIENCE = [
     location: 'Davao City, Philippines',
     type: 'Full-time',
     summary:
-      'Architects and maintains institutional SIMS, LMS, student billing ledgers, grading sheets, clearance workflows, and QR-based attendance systems. Focuses on maintaining and securing confidential school information and on building software that handles sensitive data with strong security measures.',
+      'Architects and maintains institutional SIMS, LMS, student billing ledgers, grading sheets, clearance workflows, and others. Focuses on maintaining and securing confidential school information and on building software that handles sensitive data with strong security measures.',
     technologies: ['Laravel (Monolith Architecture)', 'MySQL', 'Git', 'GitHub', 'cPanel'],
   },
   {
