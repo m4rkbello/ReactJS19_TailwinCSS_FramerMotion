@@ -253,22 +253,12 @@ export const PROJECTS = [
     github: GITHUB,
   },
   {
-    title: 'PH PSGC & Zip Codes API',
-    category: 'Open Source NPM',
-    description:
-      "Published npm utility and JSON dataset providing the Philippines' regions, provinces, cities, municipalities, barangays, and zip codes. Works with React, React Native, Vue, Angular, Next.js, Remix, TanStack and Laravel.",
-    tags: ['TypeScript', 'NPM', 'JSON', 'Open Source'],
-    image: '/images/projects/ph-address-package.png',
-    href: 'https://www.npmjs.com/package/philippines-regions-provinces-municipalities-barangays-zipcodes-api',
-    github: 'https://github.com/m4rkbello/philippines-regions-provinces-municipalities-zipcodes-barangays-api',
-  },
-  {
     title: 'Philippine Address Selector',
     category: 'Web Application',
     description:
       "Address picker with cascading dropdowns for regions, provinces, cities/municipalities, and barangays, powered by the Philippines' administrative divisions dataset.",
     tags: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'],
-    image: '/images/projects/ph-address-selector.png',
+    image: 'ph-address-selector.png',
     href: 'https://philippine-address-selector.netlify.app/',
     github: 'https://github.com/m4rkbello/philippine-address-selector',
   },
@@ -279,7 +269,7 @@ export const PROJECTS = [
     description:
       'Mobile app built with React Native and Expo, using Google Firebase, Google Geolocation and the SKYSMS API.',
     tags: ['React Native', 'Expo', 'NativeWind', 'Firebase', 'Google Geolocation', 'SKYSMS API'],
-    image: '/images/projects/safesearch.png',
+    image: 'safesearch.png',
     href: 'https://github.com/m4rkbello/SafeSearch',
     github: 'https://github.com/m4rkbello/SafeSearch',
   },
@@ -317,7 +307,7 @@ export const PROJECTS = [
     category: 'Web Application',
     description: 'AI chat app powered by Google Gemini, built with React and TailwindCSS.',
     tags: ['React', 'TailwindCSS', 'Google Gemini'],
-    image: '/images/projects/pangutanai.png',
+    image: 'pangutanai.png',
     href: 'https://pangutanai.netlify.app/',
     github: 'https://github.com/m4rkbello/pangutanAI',
   },
@@ -327,7 +317,7 @@ export const PROJECTS = [
     description:
       'Futuristic portfolio with a heads-up display (HUD) design, built for an immersive, interactive experience.',
     tags: ['React', 'Vite', 'TailwindCSS', 'Framer Motion', 'GSAP'],
-    image: '/images/projects/markbellohudtheme.png',
+    image: 'markbellohudtheme.png',
     href: 'https://m4rkbello.netlify.app/',
     github: 'https://github.com/m4rkbello/MarkBelloBioSystemHUDThemePortfolio',
   },
@@ -336,7 +326,7 @@ export const PROJECTS = [
     category: 'Web Application',
     description: 'A 3D portfolio website with a modern design and a carefully chosen color scheme.',
     tags: ['HTML', 'CSS', 'JavaScript'],
-    image: '/images/projects/markbello3dportfolio.png',
+    image: 'markbello3dportfolio.png',
     href: 'https://m4rkbello3dportfolio.netlify.app/',
     github: 'https://github.com/m4rkbello/3D_PORTFOLIO',
   },
@@ -345,7 +335,7 @@ export const PROJECTS = [
     category: 'Web Application',
     description: 'A simple design experiment showcasing a parallax scrolling effect.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Zustand'],
-    image: '/images/projects/markbelloparallaxeffect.png',
+    image: 'markbelloparallaxeffect.png',
     href: 'https://markbello-parallax-effect.netlify.app/',
     github: 'https://github.com/m4rkbello/PARALLAX_EFFECT',
   },
@@ -355,8 +345,8 @@ export const PROJECTS = [
     description:
       'A simple CRUD (create, read, update, delete) app showing Redux state management with Redux Thunk and React Router.',
     tags: ['React', 'React Router', 'React Redux', 'Redux Thunk', 'React Icons'],
-    image: '/images/projects/markbelloredux.png',
-    href: 'https://github.com/m4rkbello/REDUX_STATE_MANAGEMENT_CRUDF', // TODO: old live link pointed to DTRMS
+    image: 'markbelloredux.png',
+    href: 'https://github.com/m4rkbello/REDUX_STATE_MANAGEMENT_CRUDF',
     github: 'https://github.com/m4rkbello/REDUX_STATE_MANAGEMENT_CRUDF',
   },
   {
@@ -364,7 +354,7 @@ export const PROJECTS = [
     category: 'Web Application',
     description: 'Clone of the ChatGPT interface with a modern design and responsive layout.',
     tags: ['React', 'TailwindCSS'],
-    image: '/images/projects/markbellochatgptcloneui.png',
+    image: 'markbellochatgptcloneui.png',
     href: 'https://markbello-chatgpt-clone-ui.netlify.app/',
     github: 'https://github.com/m4rkbello/CHATGPT_CLONE_UI',
   },
@@ -374,7 +364,7 @@ export const PROJECTS = [
     description:
       'Salary calculator that computes daily, weekly, and monthly pay from an hourly rate and working hours.',
     tags: ['React', 'Vite', 'TailwindCSS', 'Lucide Icons'],
-    image: '/images/projects/sweldo.png',
+    image: 'sweldo.png',
     href: 'https://sweldo.netlify.app/',
     github: 'https://github.com/m4rkbello/SWELDOAPP_CALCULATOR',
   },
@@ -384,7 +374,7 @@ export const PROJECTS = [
     description:
       'React, TailwindCSS, Framer Motion and GSAP project with responsive layout and interactive animations that merge two photos into one heart shape.',
     tags: ['React', 'Vite', 'TailwindCSS', 'Framer Motion', 'GSAP'],
-    image: '/images/projects/myheartwentnice.png',
+    image: 'myheartwentnice.png',
     href: 'https://myheartwentnice.netlify.app/',
     github: 'https://github.com/m4rkbello/MyHeartWentOps',
   },
@@ -394,7 +384,7 @@ export const PROJECTS = [
     description:
       'Scroll-driven gallery that displays images and flowers as you scroll down the page.',
     tags: ['React', 'Vite', 'TailwindCSS', 'Framer Motion'],
-    image: '/images/projects/madonna.png',
+    image: 'madonna.png',
     href: 'https://donnamariemendez.netlify.app/',
     github: 'https://github.com/m4rkbello/Madonna',
   },
