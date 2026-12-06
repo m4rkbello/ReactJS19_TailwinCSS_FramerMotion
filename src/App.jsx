@@ -5,6 +5,7 @@ import {
   LayoutTemplate, Mail, Music, Plug, Server, ShieldCheck, Terminal, Workflow,
 } from 'lucide-react';
 import Layout from './components/Layout';
+import SystemIdentity from './components/SystemIdentity';
 import { GithubIcon } from './components/Icons';
 import {
   GITHUB, EMAIL, TYPING_LINES, FOCUS_BADGES, PROFILE, AI_CARDS, HARDWARE_CARDS,
@@ -249,7 +250,6 @@ export default function App() {
           </motion.div>
         </motion.div>
 
-        {/* System profile card */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -280,6 +280,8 @@ export default function App() {
           </div>
         </motion.div>
       </section>
+
+      <SystemIdentity />
 
       {/* AI */}
       <Section
