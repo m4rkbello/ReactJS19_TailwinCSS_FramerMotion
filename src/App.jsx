@@ -10,6 +10,7 @@ import {
   GITHUB, EMAIL, TYPING_LINES, FOCUS_BADGES, PROFILE, AI_CARDS, HARDWARE_CARDS,
   HARDWARE_FOCUS, STACK_CARDS, PROJECTS, EXPERIENCE, GH_IMAGES, DIRECTION,
 } from './data/content';
+import { PROJECT_IMAGES } from './data/projectImages';
 
 const ICONS = {
   bot: Bot, plug: Plug, workflow: Workflow, brain: Brain, chip: CircuitBoard,
@@ -18,7 +19,7 @@ const ICONS = {
 };
 
 const EASE = [0.22, 1, 0.36, 1];
-const viewport = { once: true, amount: 0.15 };
+const viewport = { once: true, amount: 'some' };
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -326,31 +327,52 @@ export default function App() {
       {/* Projects + GitHub analytics */}
       <Section id="projects" eyebrow="Projects" title="Featured Work">
         <Grid className="grid-cols-1 md:grid-cols-2">
-          {PROJECTS.map((p) => (
-            <motion.a
-              key={p.title}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group rounded-2xl border border-neutral-800 bg-[#080808]/90 p-6 hover:border-[#00FF00]/60 hover:shadow-[0_0_28px_rgba(0,255,0,0.09)] transition-[border-color,box-shadow] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs mb-3">
-                  <span className="text-[#00FF00] font-medium">{p.category}</span>
-                  <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-[#00FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+          {PROJECTS.map((p) => {
+            const img = PROJECT_IMAGES[p.image];
+            return (
+              <motion.a
+                key={p.title}
+                variants={fadeUp}
+                whileHover={{ y: -4 }}
+                href={p.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group overflow-hidden rounded-2xl border border-neutral-800 bg-[#080808]/90 hover:border-[#00FF00]/60 hover:shadow-[0_0_28px_rgba(0,255,0,0.09)] transition-[border-color,box-shadow] flex flex-col"
+              >
+                {/* Project screenshot */}
+                <div className="relative aspect-video overflow-hidden bg-neutral-950 border-b border-neutral-900">
+                  {img ? (
+                    <img
+                      src={img}
+                      alt={`${p.title} screenshot`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-mono text-xs text-neutral-600">
+                      preview coming soon
+                    </div>
+                  )}
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-[#00FF00] transition-colors">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed mb-6">{p.description}</p>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-900">
-                {p.tags.map((t) => <Chip key={t}>{t}</Chip>)}
-              </div>
-            </motion.a>
-          ))}
+
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-3">
+                      <span className="text-[#00FF00] font-medium">{p.category}</span>
+                      <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-[#00FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-[#00FF00] transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed mb-6">{p.description}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-900">
+                    {p.tags.map((t) => <Chip key={t}>{t}</Chip>)}
+                  </div>
+                </div>
+              </motion.a>
+            );
+          })}
         </Grid>
 
         <motion.div
