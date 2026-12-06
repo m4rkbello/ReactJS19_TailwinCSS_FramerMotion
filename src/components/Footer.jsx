@@ -2,6 +2,13 @@ import { motion } from 'framer-motion';
 import { Mail, ArrowUp } from 'lucide-react';
 import { InvertedMBLogo, GithubIcon } from './Icons';
 
+const EMAIL_ADDRESS = 'markamarcortejopanesbello@gmail.com';
+const GMAIL_COMPOSE =
+  'https://mail.google.com/mail/?view=cm&fs=1' +
+  `&to=${encodeURIComponent(EMAIL_ADDRESS)}` +
+  `&su=${encodeURIComponent('Hello Mark, I found your portfolio')}` +
+  `&body=${encodeURIComponent('Hi Mark,\n\n')}`;
+
 export default function Footer() {
   return (
     <footer className="border-t border-neutral-900 bg-[#000000]">
@@ -23,13 +30,19 @@ export default function Footer() {
             <GithubIcon className="w-4 h-4" />
             <span>GitHub</span>
           </a>
+
+          {/* Opens Gmail compose with your address, subject and greeting prefilled */}
           <a
-            href="mailto:markamarcortejopanesbello@gmail.com"
+            href={GMAIL_COMPOSE}
+            target="_blank"
+            rel="noreferrer"
+            title={EMAIL_ADDRESS}
             className="inline-flex items-center gap-2 hover:text-[#00FF00] transition-colors"
           >
             <Mail className="w-4 h-4" />
             <span>Email</span>
           </a>
+
           <motion.a
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
